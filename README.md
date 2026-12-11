@@ -1,7 +1,5 @@
 # Dukeの快乐老家
 
-> If I wouldn’t use it, I won’t ship it.
-
 个人静态技术博客，基于 [Astro](https://astro.build) 与 [Fuwari](https://github.com/saicaca/fuwari) 构建，定制了 WebGL 动态渐变头图与 Pagefind 全文搜索。
 
 - **Site**: https://duke486.com/
