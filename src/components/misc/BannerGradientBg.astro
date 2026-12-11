@@ -1,0 +1,106 @@
+---
+interface Props {
+	id?: string;
+	class?: string;
+}
+
+const { id = "banner", class: className } = Astro.props;
+---
+
+<div
+	id={id}
+	class:list={[
+		"relative w-full overflow-hidden bg-[#F9FAFB] dark:bg-[#0F172A]",
+		className,
+	]}
+>
+	<div
+		id="banner-gradient-box"
+		class="absolute inset-0 w-full h-full opacity-60 dark:opacity-85"
+	></div>
+</div>
+
+<script is:inline>
+	(function initBannerGradientBg() {
+		const LIGHT_COLORS = ["#F0F9FF", "#E0F2FE", "#E0E7FF", "#F3F4F6", "#F9FAFB"];
+		const DARK_COLORS = ["#0F172A", "#1E293B", "#1E1B4B", "#172554", "#0B1120"];
+		const BOX_ID = "banner-gradient-box";
+
+		function isDarkMode() {
+			return document.documentElement.classList.contains("dark");
+		}
+
+		function mountBg() {
+			const box = document.getElementById(BOX_ID);
+			if (!box || typeof window.Color4Bg === "undefined") return;
+			if (window.__fuwariBannerBg && box.querySelector("canvas")) return;
+
+			if (window.__fuwariBannerBg && typeof window.__fuwariBannerBg.destroy === "function") {
+				try {
+					window.__fuwariBannerBg.destroy();
+				} catch (_e) {}
+			}
+			box.innerHTML = "";
+
+			const bg = new window.Color4Bg.CurveGradientBg({
+				dom: BOX_ID,
+				colors: isDarkMode() ? DARK_COLORS : LIGHT_COLORS,
+				loop: true,
+			});
+			window.__fuwariBannerBg = bg;
+
+			// Keep canvas sized accurately after initial scale-105 transition or layout changes
+			if (typeof ResizeObserver !== "undefined") {
+				if (window.__fuwariBannerRO) {
+					window.__fuwariBannerRO.disconnect();
+				}
+				const ro = new ResizeObserver(() => {
+					if (window.__fuwariBannerBg && typeof window.__fuwariBannerBg.resize === "function") {
+						window.__fuwariBannerBg.resize();
+					}
+				});
+				ro.observe(box);
+				window.__fuwariBannerRO = ro;
+			}
+			setTimeout(() => {
+				if (window.__fuwariBannerBg && typeof window.__fuwariBannerBg.resize === "function") {
+					window.__fuwariBannerBg.resize();
+				}
+			}, 750);
+
+			// Sync palette when light/dark theme class toggles
+			if (!window.__fuwariBannerThemeObserver) {
+				let lastDark = isDarkMode();
+				const mo = new MutationObserver(() => {
+					const nowDark = isDarkMode();
+					if (nowDark !== lastDark) {
+						lastDark = nowDark;
+						if (window.__fuwariBannerBg && typeof window.__fuwariBannerBg.colors === "function") {
+							window.__fuwariBannerBg.colors(nowDark ? DARK_COLORS : LIGHT_COLORS);
+						}
+					}
+				});
+				mo.observe(document.documentElement, {
+					attributes: true,
+					attributeFilter: ["class"],
+				});
+				window.__fuwariBannerThemeObserver = mo;
+			}
+		}
+
+		if (typeof window.Color4Bg !== "undefined") {
+			mountBg();
+		} else {
+			let script = document.querySelector('script[src="/CurveGradientBg.min.js"]');
+			if (!script) {
+				script = document.createElement("script");
+				script.src = "/CurveGradientBg.min.js";
+				script.async = true;
+				script.addEventListener("load", mountBg, { once: true });
+				document.head.appendChild(script);
+			} else {
+				script.addEventListener("load", mountBg, { once: true });
+			}
+		}
+	})();
+</script>

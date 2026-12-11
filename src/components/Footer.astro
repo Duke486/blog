@@ -1,0 +1,28 @@
+---
+
+import { profileConfig } from "../config";
+import { url } from "../utils/url-utils";
+
+const currentYear = new Date().getFullYear();
+---
+
+
+    <div class="transition border-t border-black/10 dark:border-white/10 border-dashed mx-auto mt-12 mb-6 max-w-[var(--page-width)]"></div>
+
+    <div class="transition border-dashed border-[var(--primary)] mb-5 flex flex-col items-center justify-center px-6">
+        <div class="transition text-sm text-black/50 dark:text-white/50 text-center">
+            <div class="mb-2">
+                &copy; <span id="copyright-year">{currentYear}</span> {profileConfig.name}.
+                <span class="mx-1">|</span>
+                <a class="transition link hover:text-[var(--primary)]" href={url('rss.xml')} target="_blank">RSS</a>
+                <span class="mx-1">|</span>
+                <a class="transition link hover:text-[var(--primary)]" href={url('sitemap-index.xml')} target="_blank">Sitemap</a>
+            </div>
+            <div class="text-xs text-black/40 dark:text-white/40">
+                Powered by
+                <a class="transition link hover:text-[var(--primary)]" href="https://astro.build" target="_blank">Astro</a> &
+                <a class="transition link hover:text-[var(--primary)]" href="https://github.com/saicaca/fuwari" target="_blank">Fuwari</a>
+            </div>
+        </div>
+    </div>
+
