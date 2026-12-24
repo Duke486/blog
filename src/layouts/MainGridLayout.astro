@@ -54,6 +54,7 @@ const mainPanelTop = siteConfig.banner.enable
 <!-- Banner -->
 {siteConfig.banner.enable && <div id="banner-wrapper" class={`absolute z-10 w-full transition duration-700 overflow-hidden`} style={`top: -${BANNER_HEIGHT_EXTEND}vh`}>
     <BannerGradientBg id="banner" class="h-full transition duration-700 opacity-0 scale-105" />
+    <div aria-hidden="true" class="banner-bottom-fade pointer-events-none absolute inset-x-0 bottom-0 h-32 z-10"></div>
 </div>}
 
 <!-- Main content -->

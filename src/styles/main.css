@@ -116,6 +116,20 @@
     @apply cursor-zoom-in
 }
 
+.banner-bottom-fade {
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        color-mix(in oklch, var(--page-bg) 45%, transparent) 45%,
+        color-mix(in oklch, var(--page-bg) 88%, transparent) 78%,
+        var(--page-bg) 100%
+    );
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 70%, black 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 70%, black 100%);
+}
+
 ::selection {
     background-color: var(--selection-bg)
 }
